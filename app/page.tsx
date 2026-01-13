@@ -1,65 +1,91 @@
-import Image from "next/image";
+'use client';
+
+import Link from 'next/link';
+import Card from './components/Card';
+import Button from './components/Button';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div className="container fade-in" style={{ maxWidth: '800px', margin: '0 auto', padding: 'var(--space-4)' }}>
+        {/* Hero Section */}
+        <div style={{ textAlign: 'center', marginBottom: 'var(--space-6)' }}>
+          <h1 style={{ fontSize: '2.5rem', fontWeight: '700', marginBottom: 'var(--space-2)', color: 'var(--color-text)' }}>
+            SafeTime Scheduler
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p style={{ fontSize: 'var(--font-size-large)', color: 'var(--color-text-secondary)', marginBottom: 'var(--space-4)' }}>
+            Never post at the same time again
           </p>
+          <Link href="/schedule">
+            <Button variant="primary" size="large">
+              Start Scheduling
+            </Button>
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Value Proposition */}
+        <Card>
+          <h2 style={{ marginBottom: 'var(--space-3)', color: 'var(--color-primary)' }}>
+            How It Works
+          </h2>
+          <div style={{ display: 'grid', gap: 'var(--space-3)' }}>
+            <div>
+              <h3 style={{ fontSize: 'var(--font-size-large)', fontWeight: '600', marginBottom: 'var(--space-1)' }}>
+                ⏰ Schedule Your Posts
+              </h3>
+              <p style={{ color: 'var(--color-text-secondary)' }}>
+                Add your scheduled posts across YouTube, Instagram, and TikTok with specific dates and times.
+              </p>
+            </div>
+            <div>
+              <h3 style={{ fontSize: 'var(--font-size-large)', fontWeight: '600', marginBottom: 'var(--space-1)' }}>
+                ⚡ Instant Conflict Detection
+              </h3>
+              <p style={{ color: 'var(--color-text-secondary)' }}>
+                Our smart algorithm checks if your new post conflicts with existing ones (within 30 minutes).
+              </p>
+            </div>
+            <div>
+              <h3 style={{ fontSize: 'var(--font-size-large)', fontWeight: '600', marginBottom: 'var(--space-1)' }}>
+                ✨ Get Smart Suggestions
+              </h3>
+              <p style={{ color: 'var(--color-text-secondary)' }}>
+                When a conflict is detected, we suggest the next available safe time slot automatically.
+              </p>
+            </div>
+          </div>
+        </Card>
+
+        {/* Benefits */}
+        <div style={{ marginTop: 'var(--space-4)', textAlign: 'center' }}>
+          <h3 style={{ fontSize: 'var(--font-size-large)', fontWeight: '600', marginBottom: 'var(--space-2)' }}>
+            Why Use SafeTime?
+          </h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
+            <Card hover>
+              <div style={{ fontSize: '2rem', marginBottom: 'var(--space-1)' }}>⏱️</div>
+              <h4 style={{ fontWeight: '600', marginBottom: 'var(--space-1)' }}>Save Time</h4>
+              <p style={{ fontSize: 'var(--font-size-small)', color: 'var(--color-text-secondary)' }}>
+                No more manual checking
+              </p>
+            </Card>
+            <Card hover>
+              <div style={{ fontSize: '2rem', marginBottom: 'var(--space-1)' }}>😌</div>
+              <h4 style={{ fontWeight: '600', marginBottom: 'var(--space-1)' }}>Reduce Stress</h4>
+              <p style={{ fontSize: 'var(--font-size-small)', color: 'var(--color-text-secondary)' }}>
+                Automated conflict prevention
+              </p>
+            </Card>
+            <Card hover>
+              <div style={{ fontSize: '2rem', marginBottom: 'var(--space-1)' }}>📈</div>
+              <h4 style={{ fontWeight: '600', marginBottom: 'var(--space-1)' }}>Max Engagement</h4>
+              <p style={{ fontSize: 'var(--font-size-small)', color: 'var(--color-text-secondary)' }}>
+                Optimize posting times
+              </p>
+            </Card>
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
