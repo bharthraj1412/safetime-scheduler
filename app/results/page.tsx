@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useState, Suspense } from 'react';
+import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useStore } from '../store/store';
+import type { ScheduledPost } from '../store/store';
 import Card from '../components/Card';
 import Button from '../components/Button';
 import Toast from '../components/Toast';
@@ -21,14 +22,18 @@ function ResultsContent() {
     // Extract params
     const date = searchParams.get('date') || '';
     const time = searchParams.get('time') || '';
-    const platform = searchParams.get('platform') || 'YouTube';
+    const platformParam = searchParams.get('platform') || 'YouTube';
+    const platforms: ScheduledPost['platform'][] = ['YouTube', 'Instagram', 'TikTok'];
+    const platform: ScheduledPost['platform'] = platforms.includes(platformParam as ScheduledPost['platform'])
+        ? platformParam as ScheduledPost['platform']
+        : 'YouTube';
     const hasConflict = searchParams.get('hasConflict') === 'true';
     const suggestedTime = searchParams.get('suggestedTime') || '';
     const conflictCount = parseInt(searchParams.get('conflictCount') || '0');
 
     const handleConfirmSchedule = () => {
         addPost({
-            platform: platform as any,
+            platform,
             date,
             time,
         });
@@ -44,14 +49,14 @@ function ResultsContent() {
         if (!suggestedTime) return;
 
         // Parse suggested time (format: "YYYY-MM-DD at HH:mm")
-        const [suggestedDate, atWord, suggestedTimeOnly] = suggestedTime.split(' ');
+        const [suggestedDate, , suggestedTimeOnly] = suggestedTime.split(' ');
 
         // Check if the suggested time is actually safe
         const result = checkConflict(suggestedDate, suggestedTimeOnly);
 
         if (!result.hasConflict) {
             addPost({
-                platform: platform as any,
+                platform,
                 date: suggestedDate,
                 time: suggestedTimeOnly,
             });

@@ -2,19 +2,19 @@
 
 import React from 'react';
 
-interface Column {
-    key: string;
+interface Column<T extends object> {
+    key: Extract<keyof T, string>;
     label: string;
 }
 
-interface TableProps {
-    columns: Column[];
-    data: any[];
-    onEdit?: (item: any) => void;
-    onDelete?: (item: any) => void;
+interface TableProps<T extends object> {
+    columns: Column<T>[];
+    data: T[];
+    onEdit?: (item: T) => void;
+    onDelete?: (item: T) => void;
 }
 
-export default function Table({ columns, data, onEdit, onDelete }: TableProps) {
+export default function Table<T extends object>({ columns, data, onEdit, onDelete }: TableProps<T>) {
     if (data.length === 0) {
         return (
             <div style={{ textAlign: 'center', padding: 'var(--space-4)', color: 'var(--color-text-secondary)' }}>
@@ -67,66 +67,64 @@ export default function Table({ columns, data, onEdit, onDelete }: TableProps) {
                     </tr>
                 </thead>
                 <tbody>
-                    {data.map((item, index) => (
-                        <tr
-                            key={item.id || index}
-                            style={{
-                                borderBottom: '1px solid var(--color-border)',
-                            }}
-                        >
-                            {columns.map((column) => (
-                                <td
-                                    key={column.key}
-                                    style={{
-                                        padding: 'var(--space-2)',
-                                        color: 'var(--color-text)',
-                                    }}
-                                >
-                                    {item[column.key]}
-                                </td>
-                            ))}
-                            {(onEdit || onDelete) && (
-                                <td style={{ padding: 'var(--space-2)', textAlign: 'right' }}>
-                                    <div style={{ display: 'flex', gap: 'var(--space-1)', justifyContent: 'flex-end' }}>
-                                        {onEdit && (
-                                            <button
-                                                onClick={() => onEdit(item)}
-                                                style={{
-                                                    padding: 'var(--space-1) var(--space-2)',
-                                                    backgroundColor: 'var(--color-primary)',
-                                                    color: 'white',
-                                                    border: 'none',
-                                                    borderRadius: 'var(--radius-sm)',
-                                                    cursor: 'pointer',
-                                                    fontSize: 'var(--font-size-small)',
-                                                }}
-                                                aria-label={`Edit ${item.platform || 'item'}`}
-                                            >
-                                                Edit
-                                            </button>
-                                        )}
-                                        {onDelete && (
-                                            <button
-                                                onClick={() => onDelete(item)}
-                                                style={{
-                                                    padding: 'var(--space-1) var(--space-2)',
-                                                    backgroundColor: 'var(--color-error)',
-                                                    color: 'white',
-                                                    border: 'none',
-                                                    borderRadius: 'var(--radius-sm)',
-                                                    cursor: 'pointer',
-                                                    fontSize: 'var(--font-size-small)',
-                                                }}
-                                                aria-label={`Delete ${item.platform || 'item'}`}
-                                            >
-                                                Delete
-                                            </button>
-                                        )}
-                                    </div>
-                                </td>
-                            )}
-                        </tr>
-                    ))}
+                    {data.map((item, index) => {
+                        const row = item as T & { id?: string | number; platform?: string };
+                        return (
+                            <tr
+                                key={row.id || index}
+                                style={{ borderBottom: '1px solid var(--color-border)' }}
+                            >
+                                {columns.map((column) => (
+                                    <td
+                                        key={column.key}
+                                        style={{ padding: 'var(--space-2)', color: 'var(--color-text)' }}
+                                    >
+                                        {item[column.key] as React.ReactNode}
+                                    </td>
+                                ))}
+                                {(onEdit || onDelete) && (
+                                    <td style={{ padding: 'var(--space-2)', textAlign: 'right' }}>
+                                        <div style={{ display: 'flex', gap: 'var(--space-1)', justifyContent: 'flex-end' }}>
+                                            {onEdit && (
+                                                <button
+                                                    onClick={() => onEdit(item)}
+                                                    style={{
+                                                        padding: 'var(--space-1) var(--space-2)',
+                                                        backgroundColor: 'var(--color-primary)',
+                                                        color: 'white',
+                                                        border: 'none',
+                                                        borderRadius: 'var(--radius-sm)',
+                                                        cursor: 'pointer',
+                                                        fontSize: 'var(--font-size-small)',
+                                                    }}
+                                                    aria-label={`Edit ${row.platform || 'item'}`}
+                                                >
+                                                    Edit
+                                                </button>
+                                            )}
+                                            {onDelete && (
+                                                <button
+                                                    onClick={() => onDelete(item)}
+                                                    style={{
+                                                        padding: 'var(--space-1) var(--space-2)',
+                                                        backgroundColor: 'var(--color-error)',
+                                                        color: 'white',
+                                                        border: 'none',
+                                                        borderRadius: 'var(--radius-sm)',
+                                                        cursor: 'pointer',
+                                                        fontSize: 'var(--font-size-small)',
+                                                    }}
+                                                    aria-label={`Delete ${row.platform || 'item'}`}
+                                                >
+                                                    Delete
+                                                </button>
+                                            )}
+                                        </div>
+                                    </td>
+                                )}
+                            </tr>
+                        );
+                    })}
                 </tbody>
             </table>
         </div>

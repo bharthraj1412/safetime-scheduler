@@ -81,7 +81,6 @@ export const useStore = create<StoreState>((set, get) => ({
     },
 
     findNextSafeTime: (date, time) => {
-        const posts = get().posts;
         let candidateDateTime = parseISO(`${date}T${time}`);
 
         // Try incrementing by 15-minute intervals up to 24 hours

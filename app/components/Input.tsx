@@ -31,8 +31,6 @@ export default function Input({
     background-color: white;
   `;
 
-    const errorStyles = error ? 'border-color: var(--color-error);' : '';
-
     return (
         <div className={`flex flex-col gap-1 ${className}`}>
             <label

@@ -125,7 +125,7 @@ export default function SchedulePage() {
                         label="Platform"
                         inputType="select"
                         value={platform}
-                        onChange={(e) => setPlatform(e.target.value as any)}
+                        onChange={(e) => setPlatform(e.target.value as 'YouTube' | 'Instagram' | 'TikTok')}
                         options={[
                             { value: 'YouTube', label: 'YouTube' },
                             { value: 'Instagram', label: 'Instagram' },
@@ -200,7 +200,7 @@ export default function SchedulePage() {
                         message="Add your first scheduled post above to get started"
                     />
                 ) : (
-                    <Table
+                    <Table<ScheduledPost>
                         columns={[
                             { key: 'platform', label: 'Platform' },
                             { key: 'date', label: 'Date' },
